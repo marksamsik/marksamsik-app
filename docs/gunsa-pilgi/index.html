@@ -67,6 +67,7 @@ details{margin-top:6px}.csd{margin-top:8px}.cs{margin-top:6px;background:var(--c
 .play{background:#1a7f37;color:#fff}.web{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .bkall{margin-top:8px}.bkall summary{font-size:13.5px}.bkall a{display:block;margin:6px 0 0}.bkall small{display:block;margin-top:8px;color:var(--sub);font-size:12px}
 .foot{font-size:12px;color:var(--sub);margin-top:18px}.admin{display:inline-block;margin-top:10px;font-size:12px;color:var(--sub)}
+.hx0{display:none}
 </style>
 </head>
 <body>
@@ -80,7 +81,7 @@ details{margin-top:6px}.csd{margin-top:8px}.cs{margin-top:6px;background:var(--c
   </div>
   <a class="admbtn" href="https://script.google.com/macros/s/AKfycbyv72l6ZRIoqB9R03Qa6CvdXqYfm3WbM1bkzE0ZdRGIp-AU_MIrjYIZ5FAOXYo-tXz_0g/exec?fn=admin" target="_blank" rel="noopener" title="관리자 모드(마크삼식 계정만)">⚙ 관리자</a>
 </header>
-<div class="intro">📝 매일 자정에 <b>8과목에서 한 문제씩</b> 새로 나와요(이날은 <b id="cnt"></b>). 쉬운 문제부터 차근차근 어려워져요. 문제마다 <span class="hb">📘 2026 해설집</span> 또는 <span class="vb">🔁 연도 기출 변형</span>이 표시돼요. 지난 3일 문제도 다시 볼 수 있어요. 보기를 누르면 바로 <b>정답·해설</b>과 <b>📖 핵심 개념</b>이 나와요(연결된 문제는 📚 해설집 개념 요약도). 막히면 <b>💡 힌트</b>를 먼저 열어 보세요.</div>
+<div class="intro">📝 매일 자정에 <b>8과목에서 한 문제씩</b> 새로 나와요(이날은 <b id="cnt"></b>). <b>2027 새 기본서</b>의 문제로 바뀌었어요 — 11년 출제 영역을 바탕으로 새로 쓴 문항이에요. 지난 3일 문제도 다시 볼 수 있어요. 보기를 누르면 바로 <b>정답·해설</b>과 <b>📖 핵심 개념</b>이 나와요. 막히면 <b>💡 힌트</b>를 먼저 열어 보세요.</div>
 
 <div id="main"><div class="days" id="days"></div>
 <div class="score" id="score"></div>
@@ -97,7 +98,7 @@ details{margin-top:6px}.csd{margin-top:8px}.cs{margin-top:6px;background:var(--c
 </div>
 
 <div class="books"><b>📚 킹콩 건운사 전자책 — 크몽</b>
-  <a class="bk" href="https://kmong.com/gig/796181" target="_blank" rel="noopener"><span>📗</span><b>2026 킹콩 건운사 필기해설집<small>이 페이지 문제의 원본</small></b><i>크몽 ↗</i></a>
+  <div class="bk"><span>📗</span><b>2027 킹콩 건운사 필기 — 11년 기출 기본서 · 단기완성<small>이 페이지 문제의 원본 · 출시 준비 중</small></b></div>
   <details class="bkall"><summary>📚 킹콩 건운사 입문서·심화 11권 펼쳐 보기</summary>
     <a href="https://kmong.com/gig/816843" target="_blank" rel="noopener">🌱 킹콩 심전도 기초입문서</a>
     <a href="https://kmong.com/gig/818178" target="_blank" rel="noopener">🌱 킹콩 운동강도 기초입문서</a>
@@ -120,7 +121,7 @@ details{margin-top:6px}.csd{margin-top:8px}.cs{margin-top:6px;background:var(--c
   <a class="lk lk1" href="https://play.google.com/store/apps/details?id=com.marksamsik.portal" target="_blank" rel="noopener"><span>🔴</span><b>마크삼식 보디빌딩 앱</b><i>Play 스토어 ↗</i></a>
   <a class="lk lk2" href="https://marksamsik.github.io/marksamsik-app/" target="_blank" rel="noopener"><span>👑</span><b>마크삼식 공식포털</b><i>웹에서 열기 ↗</i></a>
 </div>
-<div class="foot">마크삼식(킹콩) 『2026 건강운동관리사 필기해설집』 문항(독립 창작)과 2022~2025년 기출 출제영역을 바탕으로 새로 쓴 변형 문항이에요(기출 원문 아님). 시험 주관 기관과 관계없는 개인 학습 자료이며, 문제와 해설의 무단 복제·배포를 금합니다.<br><a class="admin" href="https://script.google.com/macros/s/AKfycbyv72l6ZRIoqB9R03Qa6CvdXqYfm3WbM1bkzE0ZdRGIp-AU_MIrjYIZ5FAOXYo-tXz_0g/exec?fn=admin" target="_blank" rel="noopener">⚙ 관리자 모드</a></div>
+<div class="foot">마크삼식(킹콩) 『2027 건강운동관리사 필기 기본서』에서 11년 출제 영역을 바탕으로 새로 쓴 문항이에요(기출 원문 아님). 시험 주관 기관과 관계없는 개인 학습 자료이며, 문제와 해설의 무단 복제·배포를 금합니다.<br><a class="admin" href="https://script.google.com/macros/s/AKfycbyv72l6ZRIoqB9R03Qa6CvdXqYfm3WbM1bkzE0ZdRGIp-AU_MIrjYIZ5FAOXYo-tXz_0g/exec?fn=admin" target="_blank" rel="noopener">⚙ 관리자 모드</a></div>
 </div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbyv72l6ZRIoqB9R03Qa6CvdXqYfm3WbM1bkzE0ZdRGIp-AU_MIrjYIZ5FAOXYo-tXz_0g/exec';
@@ -143,13 +144,13 @@ function srcBox(src,con){
   return `<div class="srcb"><h4>📎 출처</h4>${ls.map(l=>l.startsWith('📘')?`<div>${esc(l)} <a href="${EB}" target="_blank" rel="noopener">해설집 보기 ›</a></div>`:l.startsWith('📱')?`<div>${esc(l)} <a href="https://play.google.com/store/apps/details?id=com.marksamsik.gunsa" target="_blank" rel="noopener">앱에서 보기 ›</a></div>`:`<div style="color:var(--sub);font-size:12px">${esc(l)}</div>`).join('')}${bookLine(con)}</div>`;
 }
 function card(x){
-  const hk=kws(x.key);
-  return `<div class="q" data-id="${esc(x.i)}" data-ans="${x.ans}"><div class="top"><span class="no">${esc(x.sn)}</span>${x.g?`<span class="g">${esc(x.g)}급</span>`:''}${/변형/.test(x.set||"")?`<span class="vb">🔁 ${esc(x.set)} ${esc(x.no)}번</span>`:`<span class="hb">📘 2026 해설집 ${esc(x.no)}번</span>`}${x.code?`<span class="tag">${esc(x.code)}</span>`:''}</div>
+  const hk=kws(x.key),h0=(String(x.key||'').match(/<i class="hx0">([\s\S]*?)<\/i>/)||[])[1]||'';
+  return `<div class="q" data-id="${esc(x.i)}" data-ans="${x.ans}"><div class="top"><span class="no">${esc(x.sn)}</span>${x.g?`<span class="g">${esc(x.g)}급</span>`:''}${/변형/.test(x.set||"")?`<span class="vb">🔁 ${esc(x.set)} ${esc(x.no)}번</span>`:`<span class="hb">📗 ${esc(x.set||"2026 해설집")} ${esc(x.no)}번</span>`}${x.code?`<span class="tag">${esc(x.code)}</span>`:''}</div>
   <div class="ttl">${esc(x.title)}</div>
   <div class="stem hx">${wrapTbl(x.q)}</div>
   <div class="choices">${x.ch.map((c,k)=>`<button data-k="${k+1}">${esc(c)}</button>`).join('')}</div>
   <div class="res"></div>
-  ${hk.length?`<button class="hintb">💡 힌트 보기</button><div class="hintbox"><b>이 문제의 핵심 낱말</b><div style="margin-top:4px">${hk.map(t=>`<span class="kw">${esc(t)}</span>`).join('')}</div><small>낱말을 떠올리며 보기를 하나씩 지워 보세요.</small></div>`:''}
+  ${h0?`<button class="hintb">💡 힌트 보기</button><div class="hintbox">${h0}</div>`:hk.length?`<button class="hintb">💡 힌트 보기</button><div class="hintbox"><b>이 문제의 핵심 낱말</b><div style="margin-top:4px">${hk.map(t=>`<span class="kw">${esc(t)}</span>`).join('')}</div><small>낱말을 떠올리며 보기를 하나씩 지워 보세요.</small></div>`:''}
   <button class="showb">👀 정답 바로 보기</button>
   <div class="ans">
     <h4>✅ 정답 ${'①②③④⑤'[x.ans-1]||x.ans} — 한 줄 근거</h4><div class="one hx">${wrapTbl(x.at)}</div>
