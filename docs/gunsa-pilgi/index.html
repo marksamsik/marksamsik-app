@@ -81,7 +81,7 @@ details{margin-top:6px}.csd{margin-top:8px}.cs{margin-top:6px;background:var(--c
   </div>
   <a class="admbtn" href="https://script.google.com/macros/s/AKfycbyv72l6ZRIoqB9R03Qa6CvdXqYfm3WbM1bkzE0ZdRGIp-AU_MIrjYIZ5FAOXYo-tXz_0g/exec?fn=admin" target="_blank" rel="noopener" title="관리자 모드(마크삼식 계정만)">⚙ 관리자</a>
 </header>
-<div class="intro">📝 매일 자정에 <b>8과목에서 한 문제씩</b> 새로 나와요(이날은 <b id="cnt"></b>). <b>2027 새 기본서</b>의 문제로 바뀌었어요 — 11년 출제 영역을 바탕으로 새로 쓴 문항이에요. 지난 3일 문제도 다시 볼 수 있어요. 보기를 누르면 바로 <b>정답·해설</b>과 <b>📖 핵심 개념</b>이 나와요. 막히면 <b>💡 힌트</b>를 먼저 열어 보세요.</div>
+<div class="intro">📝 매일 자정에 <b>8과목에서 한 문제씩</b>과 <b>🖼 그림 문제 한 문제</b>가 새로 나와요(이날은 <b id="cnt"></b>). <b>2027 새 기본서</b>의 문제로 바뀌었어요 — 11년 출제 영역을 바탕으로 새로 쓴 문항이에요. 지난 3일 문제도 다시 볼 수 있어요. 보기를 누르면 바로 <b>정답·해설</b>과 <b>📖 핵심 개념</b>이 나와요. 막히면 <b>💡 힌트</b>를 먼저 열어 보세요.</div>
 
 <div id="main"><div class="days" id="days"></div>
 <div class="score" id="score"></div>
@@ -145,7 +145,7 @@ function srcBox(src,con){
 }
 function card(x){
   const hk=kws(x.key),h0=(String(x.key||'').match(/<i class="hx0">([\s\S]*?)<\/i>/)||[])[1]||'';
-  return `<div class="q" data-id="${esc(x.i)}" data-ans="${x.ans}"><div class="top"><span class="no">${esc(x.sn)}</span>${x.g?`<span class="g">${esc(x.g)}급</span>`:''}${/변형/.test(x.set||"")?`<span class="vb">🔁 ${esc(x.set)} ${esc(x.no)}번</span>`:`<span class="hb">📗 ${esc(x.set||"2026 해설집")} ${esc(x.no)}번</span>`}${x.code?`<span class="tag">${esc(x.code)}</span>`:''}</div>
+  return `<div class="q" data-id="${esc(x.i)}" data-ans="${x.ans}"><div class="top"><span class="no">${esc(x.sn)}</span>${x.g?`<span class="g">${esc(x.g)}급</span>`:''}${/변형/.test(x.set||"")?`<span class="vb">🔁 ${esc(x.set)} ${esc(x.no)}번</span>`:`<span class="hb">${/그림/.test(x.set||"")?'':'📗 '}${esc(x.set||"2026 해설집")}${/그림/.test(x.set||"")?'':' '+esc(x.no)+'번'}</span>`}${x.code?`<span class="tag">${esc(x.code)}</span>`:''}</div>
   <div class="ttl">${esc(x.title)}</div>
   <div class="stem hx">${wrapTbl(x.q)}</div>
   <div class="choices">${x.ch.map((c,k)=>`<button data-k="${k+1}">${esc(c)}</button>`).join('')}</div>
@@ -188,9 +188,12 @@ function show(i){
   document.querySelectorAll('#days button').forEach((b,k)=>b.classList.toggle('on',k===i));
 }
 function closed(t){document.getElementById('main').innerHTML=`<div class="intro" style="text-align:center">${t}</div>`;}
-jsonp(API+'?fn=data'+(PVK?'&pv='+PVK:'')).then(d=>{
+let PIC=null;
+const picP=fetch('pic.json?v=1').then(r=>r.ok?r.json():null).then(j=>{PIC=j}).catch(()=>{});
+Promise.all([jsonp(API+'?fn=data'+(PVK?'&pv='+PVK:'')),Promise.race([picP,new Promise(k=>setTimeout(k,6000))])]).then(([d])=>{
   if(!d||d.status!=='open'||!d.days||!d.days.length){closed(d&&d.status==='error'?'⚠️ 문제를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.':'🔒 지금은 문제 공개 기간이 아니에요.<br>공개가 시작되면 매일 자정 새 문제가 올라와요.');return}
   DATA=d;
+  if(PIC&&PIC.items)d.days.forEach(x=>{const k=Math.round((Date.parse(x.date)-Date.parse(PIC.start))/864e5);if(k>=0)x.items=x.items.concat([PIC.items[k%PIC.items.length]])});
   document.getElementById('days').innerHTML=d.days.map(x=>{const k=d.today-x.day;return `<button>${k?(k===1?'어제':k+'일 전'):'오늘'}<br><small>${md(x.date)}(${wk(x.date)})</small></button>`}).join('');
   document.querySelectorAll('#days button').forEach((b,i)=>b.onclick=()=>{show(i);scrollTo(0,0)});
   if(PVK){const b=document.createElement('div');b.className='intro';b.style.cssText='background:#231d2e;color:#fff;text-align:center';b.innerHTML='👀 관리자 미리보기'+(d.preview?' · 아직 공개 전이라 수험생에게는 안 보여요':'')+' · 통계에 안 잡혀요';document.getElementById('main').prepend(b)}
