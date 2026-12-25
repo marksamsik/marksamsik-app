@@ -90,7 +90,7 @@ details{margin-top:6px}.csd{margin-top:8px}.cs{margin-top:6px;background:var(--c
 <div class="purple">
   <b>🟣 마크삼식 건운사 앱</b><span class="soon">🎉 정식 출시</span>
   <ul>
-    <li>필기 8과목 · 2026 해설집과 2022~2025 변형 문항 전체</li>
+    <li>필기 8과목 · 2027 기본서 새 문제와 2022~2025 변형 문항</li>
     <li>문제마다 📖 개념 보기 — 입문서 9권과 연결</li>
     <li>오답노트 · 취약 과목 분석 · 듣기</li>
   </ul>
@@ -98,7 +98,8 @@ details{margin-top:6px}.csd{margin-top:8px}.cs{margin-top:6px;background:var(--c
 </div>
 
 <div class="books"><b>📚 킹콩 건운사 전자책 — 크몽</b>
-  <div class="bk"><span>📗</span><b>2027 킹콩 건운사 필기 — 11년 기출 기본서 · 단기완성<small>이 페이지 문제의 원본 · 출시 준비 중</small></b></div>
+  <a href="https://kmong.com/gig/796181" target="_blank" rel="noopener">📗 2027 킹콩 건운사 필기 — 11년 기출 기본서 (이 페이지 문제의 원본)</a>
+  <div class="bk"><span>📗</span><b>2027 킹콩 건운사 필기 — 단기완성<small>크몽 출시 준비 중</small></b></div>
   <details class="bkall"><summary>📚 킹콩 건운사 입문서·심화 11권 펼쳐 보기</summary>
     <a href="https://kmong.com/gig/816843" target="_blank" rel="noopener">🌱 킹콩 심전도 기초입문서</a>
     <a href="https://kmong.com/gig/818178" target="_blank" rel="noopener">🌱 킹콩 운동강도 기초입문서</a>
@@ -141,7 +142,7 @@ function bookLine(con){
 }
 function srcBox(src,con){
   const ls=String(src||'').split('\n').map(l=>l.trim()).filter(Boolean);if(!ls.length)return '';
-  return `<div class="srcb"><h4>📎 출처</h4>${ls.map(l=>l.startsWith('📘')?`<div>${esc(l)} <a href="${EB}" target="_blank" rel="noopener">해설집 보기 ›</a></div>`:l.startsWith('📱')?`<div>${esc(l)} <a href="https://play.google.com/store/apps/details?id=com.marksamsik.gunsa" target="_blank" rel="noopener">앱에서 보기 ›</a></div>`:`<div style="color:var(--sub);font-size:12px">${esc(l)}</div>`).join('')}${bookLine(con)}</div>`;
+  return `<div class="srcb"><h4>📎 출처</h4>${ls.map(l=>l.startsWith('📘')?`<div>${esc(l)} <a href="${EB}" target="_blank" rel="noopener">기본서 보기 ›</a></div>`:l.startsWith('📱')?`<div>${esc(l)} <a href="https://play.google.com/store/apps/details?id=com.marksamsik.gunsa" target="_blank" rel="noopener">앱에서 보기 ›</a></div>`:`<div style="color:var(--sub);font-size:12px">${esc(l)}</div>`).join('')}${bookLine(con)}</div>`;
 }
 function card(x){
   const hk=kws(x.key),h0=(String(x.key||'').match(/<i class="hx0">([\s\S]*?)<\/i>/)||[])[1]||'';
@@ -155,7 +156,7 @@ function card(x){
   <div class="ans">
     <h4>✅ 정답 ${'①②③④⑤'[x.ans-1]||x.ans} — 한 줄 근거</h4><div class="one hx">${wrapTbl(x.at)}</div>
     <h4>📖 핵심 개념</h4><div class="concept hx">${x.key||''}${(x.con||[]).length?`<div class="lk">${x.con.map(esc).join('<br>')}</div>`:''}</div>
-    ${x.cs?`<details class="csd" open><summary>📚 해설집 개념 요약 — 이 문제와 연결된 절</summary><div class="cs hx">${wrapTbl(x.cs)}</div></details>`:''}
+    ${x.cs?`<details class="csd" open><summary>📚 개념 요약 — 이 문제와 연결된 절</summary><div class="cs hx">${wrapTbl(x.cs)}</div></details>`:''}
     <h4>📝 상세해설</h4><div class="box hx">${wrapTbl(x.ex)}</div>
     ${x.wr?`<details><summary>🚫 오답노트 (보기별 분석)</summary><div class="box hx" style="margin-top:6px">${wrapTbl(x.wr)}</div></details>`:''}
     ${x.it?`<details><summary>💡 출제의도</summary><div class="box hx" style="margin-top:6px">${wrapTbl(x.it)}</div></details>`:''}
