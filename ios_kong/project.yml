@@ -1,0 +1,49 @@
+# 🦴 마크삼식 콩삼디 아이폰 앱(무료 라이트) — XcodeGen 설정 (GitHub Actions 맥 서버에서 xcodegen generate 로 Kong.xcodeproj 생성)
+# 화면(www)은 콩삼디 app_ios 판(app_lite 에서 잠금 · 결제 · Play 링크를 뺀 것)을 복사해 씀
+name: Kong
+options:
+  bundleIdPrefix: com.marksamsik
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: X76WSY6867
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Kong:
+    type: application
+    platform: iOS
+    sources:
+      - path: Kong
+        excludes: ["www/**"]
+      - path: Kong/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.marksamsik.kongsamdi
+        PRODUCT_NAME: MarksamsikKongsamdi
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Kong/Info.plist
+        ENABLE_BITCODE: NO
+    info:
+      path: Kong/Info.plist
+      properties:
+        CFBundleDisplayName: 콩삼디
+        CFBundleName: MarksamsikKongsamdi
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBG
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiredDeviceCapabilities: [arm64]
