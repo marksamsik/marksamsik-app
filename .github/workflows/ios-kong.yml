@@ -43,8 +43,9 @@ jobs:
       - name: 프로젝트 만들기 (XcodeGen)
         working-directory: ios_kong
         run: |
-          brew install xcodegen
-          xcodegen generate
+          curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg"
+          "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen" generate
 
       - name: 보관(archive) · 서명
         working-directory: ios_kong
