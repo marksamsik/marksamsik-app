@@ -13,7 +13,7 @@ defaults:
 
 jobs:
   ios_kong:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 45
     env:
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
